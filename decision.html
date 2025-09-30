@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Decision - Decision Helper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Your Decision</h1>
+    <div id="result" class="result" role="status" aria-live="polite"></div>
+    <a class="button" href="index.html">Start again</a>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const result = document.getElementById('result');
+    const decision = params.get('decision');
+
+    if (decision === 'do') {
+      result.innerHTML = '<p class="decision yes">Go for it! 🎉</p><p>Your answers suggest the outcome is positive or worth the experience.</p>';
+    } else if (decision === 'dont') {
+      result.innerHTML = '<p class="decision no">Better not. 🚫</p><p>Your answers indicate it might not be the right move right now.</p>';
+    } else {
+      result.innerHTML = '<p>Please complete the questionnaire first.</p>';
+    }
+  </script>
+</body>
+</html>

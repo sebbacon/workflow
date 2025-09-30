@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Question 2 - Decision Helper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Question 2</h1>
+    <p>Will it likely end in disaster?</p>
+    <form class="form" id="question2">
+      <label><input type="radio" name="disaster" value="yes" required> Yes, there's a good chance</label>
+      <label><input type="radio" name="disaster" value="no"> No, it's safe</label>
+      <div class="actions">
+        <a class="button secondary" href="question1.html">Back</a>
+        <button class="button" type="submit">Next</button>
+      </div>
+    </form>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('want') !== 'yes') {
+      window.location.replace('index.html');
+    }
+
+    const form = document.getElementById('question2');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const disaster = data.get('disaster');
+      if (disaster === 'yes') {
+        window.location.href = 'question3.html?want=yes&disaster=yes';
+      } else {
+        window.location.href = 'decision.html?decision=do';
+      }
+    });
+  </script>
+</body>
+</html>

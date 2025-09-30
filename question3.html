@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Question 3 - Decision Helper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Question 3</h1>
+    <p>Would it make a good experience?</p>
+    <form class="form" id="question3">
+      <label><input type="radio" name="experience" value="yes" required> Yes, it would be worthwhile</label>
+      <label><input type="radio" name="experience" value="no"> No, probably not</label>
+      <div class="actions">
+        <a class="button secondary" href="question2.html?want=yes">Back</a>
+        <button class="button" type="submit">See my decision</button>
+      </div>
+    </form>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (!(params.get('want') === 'yes' && params.get('disaster') === 'yes')) {
+      window.location.replace('index.html');
+    }
+
+    const form = document.getElementById('question3');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const experience = data.get('experience');
+      if (experience === 'yes') {
+        window.location.href = 'decision.html?decision=do';
+      } else {
+        window.location.href = 'decision.html?decision=dont';
+      }
+    });
+  </script>
+</body>
+</html>

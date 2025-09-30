@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Question 1 - Decision Helper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Question 1</h1>
+    <p>Do you want to do this?</p>
+    <form class="form" id="question1">
+      <label><input type="radio" name="want" value="yes" required> Yes, I do</label>
+      <label><input type="radio" name="want" value="no"> No, not really</label>
+      <div class="actions">
+        <a class="button secondary" href="index.html">Back</a>
+        <button class="button" type="submit">Next</button>
+      </div>
+    </form>
+  </main>
+  <script>
+    const form = document.getElementById('question1');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const want = data.get('want');
+      if (want === 'yes') {
+        window.location.href = 'question2.html?want=yes';
+      } else {
+        window.location.href = 'decision.html?decision=dont';
+      }
+    });
+  </script>
+</body>
+</html>
